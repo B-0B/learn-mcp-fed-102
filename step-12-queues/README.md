@@ -45,7 +45,7 @@ Clients often arrive with data to load: a spreadsheet of last year's orders, a p
 
 ## What you will build
 
-A `bulk_import_orders` tool that accepts CSV data, validates its header, splits the rows into batches and puts them on an `order-imports` queue, then returns an import ID. The Worker's queue consumer inserts each batch into Neon for the signed-in user, keyed by import ID and row number so retries are safe. A `get_import_status` tool reports rows done, rows failed and why, read from an `imports` table in Neon.
+A `bulk_import_orders` tool that accepts CSV data, validates its header, splits the rows into batches and puts them on an `order-imports` queue (named `learn-mcp-step-12-order-imports`, so later steps get their own), then returns an import ID. The Worker's queue consumer inserts each batch into Neon for the signed-in user, keyed by import ID and row number so retries are safe. A `get_import_status` tool reports rows done, rows failed and why, read from an `imports` table in Neon.
 
 > **Looking ahead: file uploads.** In this step the CSV travels as text inside the tool call, so it passes through the model's context and has to stay small. MCP's [File Uploads extension](https://github.com/modelcontextprotocol/experimental-ext-file-uploads) is an experimental draft (November 2026) in which the server gives the client an upload target, typically a pre-signed URL, and the client sends the file there directly over HTTPS, so the bytes never pass through the model. Anthropic has said Claude will support it soon, first with a few launch partners. Keep this step's size limit, and note in NOTES.md how `bulk_import_orders` would change once clients support uploads, for example a pre-signed upload to Cloudflare R2 under an `org:<orgId>:` key.
 
@@ -82,7 +82,7 @@ Every step is built with **Claude in a thread of your bootcamp's Claude project*
 **1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 11 code into `step-12-queues/`.**
 
 ```text
-Copy my step-11 code into step-12-queues/ so I can build on it. Copy only the source and config files: skip README.md (this folder already has the bootcamp's README, which must not change), NOTES.md, node_modules/, .wrangler/, dist/ and .dev.vars. Then rename the Worker in the wrangler config to learn-mcp-step-12 so it deploys alongside my earlier steps instead of replacing them, run npm install, and confirm the project still builds. Then create a Neon branch named step-12 from my step-11 branch and point this step's database settings (the connection string in .dev.vars and as a secret, and Hyperdrive once the server uses it) at the new branch, so my earlier steps keep working while they are graded.
+Copy my step-11 code into step-12-queues/ so I can build on it. Copy only the source and config files: skip README.md (this folder already has the bootcamp's README, which must not change), NOTES.md, node_modules/, .wrangler/, dist/ and .dev.vars. Then change the old step number to 12 everywhere it appears (the Worker name in the wrangler config, package.json, the server name in the code and BETTER_AUTH_URL), so this step deploys as learn-mcp-step-12 alongside my earlier steps instead of replacing them. Run npm install, and confirm the typecheck and tests still pass. Give this step its own sign-in database: create a D1 database named learn-mcp-step-12-auth, bind it in place of the old one, apply the auth migrations to it, and make a fresh .dev.vars from .dev.vars.example with a newly generated BETTER_AUTH_SECRET. If my account already has the free plan's 10 D1 databases, stop and show me the options in docs/costs-and-cleanup.md instead. Then create a Neon branch named step-12 from my step-11 branch, run any new migrations against it, and create a new Hyperdrive config for it (query caching off) bound in place of the old one; do the same for each dedicated company's database. The Worker reaches Neon only through Hyperdrive and holds no connection string; only the migration scripts use the owner's connection string, from a git-ignored file. This keeps my earlier steps working while they are graded.
 ```
 
 **2. Switch to plan mode and plan the import.**
@@ -94,7 +94,7 @@ Read the Cloudflare Queues docs (https://developers.cloudflare.com/queues/) and 
 **3. Create and bind the queues.**
 
 ```text
-Give me the Wrangler commands to create an order-imports queue and an order-imports-dlq dead-letter queue. Bind order-imports to this Worker as both producer and consumer, with sensible batch size, retries and the dead-letter queue, and explain each setting.
+Give me the Wrangler commands to create a learn-mcp-step-12-order-imports queue and a learn-mcp-step-12-order-imports-dlq dead-letter queue. A queue has only one consumer, so the step number in their names keeps later steps, which copy this config, from taking this step's messages. Bind the order-imports queue to this Worker as both producer and consumer, with sensible batch size, retries and the dead-letter queue, and explain each setting.
 ```
 
 **4. Send work from a tool.**

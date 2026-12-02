@@ -96,7 +96,7 @@ Every step is built with **Claude in a thread of your bootcamp's Claude project*
 **1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 3 code into `step-04-auth/`.**
 
 ```text
-Copy my step-03 code into step-04-auth/ so I can build on it. Copy only the source and config files: skip README.md (this folder already has the bootcamp's README, which must not change), NOTES.md, node_modules/, .wrangler/, dist/ and .dev.vars. Then rename the Worker in the wrangler config to learn-mcp-step-04 so it deploys alongside my earlier steps instead of replacing them, run npm install, and confirm the project still builds.
+Copy my step-03 code into step-04-auth/ so I can build on it. Copy only the source and config files: skip README.md (this folder already has the bootcamp's README, which must not change), NOTES.md, node_modules/, .wrangler/, dist/ and .dev.vars. Then change the old step number to 04 everywhere it appears (the Worker name in the wrangler config, package.json and the server name in the code), so this step deploys as learn-mcp-step-04 alongside my earlier steps instead of replacing them. Run npm install, and confirm the typecheck and tests still pass. Give this step its own KV namespace (learn-mcp-step-04-notes) and put its id in the NOTES binding, so testing this step never changes the notes a grader sees in step 3.
 ```
 
 **2. Switch to plan mode and plan the auth.**
