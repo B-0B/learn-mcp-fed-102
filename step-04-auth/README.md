@@ -138,7 +138,7 @@ Set the needed secrets with Wrangler, deploy, and give me a checklist for connec
 **8. Run a security review.**
 
 ```text
-Review the auth setup for security issues: token validation, redirect URIs, secret handling and CORS. List anything to fix and fix it.
+Review the auth setup for security issues: token validation, redirect URIs, secret handling and CORS. List anything to fix and fix it. This server sends no email yet, so sign-ups aren't verified: anyone can register with an address they don't own. Write that down in NOTES.md as a known risk, and make sure no rule treats an email address as proof of who someone is.
 ```
 
 **9. Optional: add single sign-on for a client company.** You'll need a test identity provider, such as a free Okta developer account or Microsoft Entra ID.
