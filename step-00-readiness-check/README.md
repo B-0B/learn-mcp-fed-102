@@ -245,7 +245,7 @@ Your fork of the bootcamp, cloned locally and added, with your GitHub fork, to a
 
 ## Prerequisites
 
-- The tools and accounts listed in the [main README](../README.md#prerequisites), including [GitHub Desktop](https://desktop.github.com/download/), signed in to your GitHub account. You'll create the Cloudflare and Neon accounts in steps 1 and 5 if you don't have them yet.
+- The tools and accounts listed in the [main README](../README.md#prerequisites), including [GitHub Desktop](https://desktop.github.com/download/), signed in to your GitHub account. You'll create the Cloudflare and Neon accounts in steps 1 and 5 if you don't have them yet. Check now that your ChatGPT account can [add a custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server), because every step is tested in ChatGPT too, and that depends on your ChatGPT plan and, on a work account, your workspace's policies.
 
 ## Build it with Claude Code
 

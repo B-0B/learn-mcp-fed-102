@@ -107,7 +107,7 @@ Show how an event can lead the model to start a report task or show a widget, an
 **6. Test it.**
 
 ```text
-Add list_recent_events as the fallback, and tests that one company never receives another company's events and that a duplicate delivery is ignored. Then deploy and give me a way to trigger each event and confirm the client received it, using the MCP Inspector where a client doesn't support Events yet.
+Add list_recent_events as the fallback, and tests that one company never receives another company's events and that a duplicate delivery is ignored. The MCP Inspector doesn't support Events, so test events/list, polling and webhook delivery in the server's own tests: requests to /mcp, and a fake receiver that checks the signature. Then deploy, log the extensions each client declares and whether it ever subscribes, and give me a way to trigger each event and confirm it arrived: through a real subscription where a client makes one (OpenAI's MCP Events page says ChatGPT supports webhook delivery only, in Work chats), and through list_recent_events in every client.
 ```
 
 ## Testing targets
@@ -127,7 +127,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] It works in claude.ai or Claude Desktop. If Claude doesn't support this extension yet, the rest of the server still works there and your NOTES.md records the support status from the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix)
 - [ ] It works in ChatGPT (custom MCP server), with the same exception and NOTES.md entry if ChatGPT doesn't support this extension yet
 - [ ] Project defence recorded (up to five minutes: it works, one tool end to end, one tenant-isolation decision, one change you made; see [SUBMITTING.md](../SUBMITTING.md#10-defend-your-project)) and its link added to this step's NOTES.md
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing an event being received (or a note on client support if it isn't available yet) in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing an event being received in **Claude** and **ChatGPT**, or, in a client that never subscribes, `list_recent_events` returning it, with a NOTES.md line on what your log showed (count the subscriptions; don't go by the matrix)
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-15-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

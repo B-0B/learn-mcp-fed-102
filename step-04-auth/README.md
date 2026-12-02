@@ -135,10 +135,12 @@ Change the notes tools so each user only sees and changes their own notes, by pr
 Set the needed secrets with Wrangler, deploy, and give me a checklist for connecting and signing in from claude.ai, Claude Desktop and ChatGPT.
 ```
 
+> 💡 **Tip: test ChatGPT's sign-in on the deployed server.** ChatGPT identifies itself with a Client ID Metadata Document at `https://chatgpt.com/oauth/client.json`, which your auth server fetches. From `npm run dev` that fetch can get a bot-check page (HTTP 403) instead of the document, while the deployed Worker gets it fine. So you can try Claude locally, but test ChatGPT against your deployed `/mcp` URL.
+
 **8. Run a security review.**
 
 ```text
-Review the auth setup for security issues: token validation, redirect URIs, secret handling and CORS. List anything to fix and fix it.
+Review the auth setup for security issues: token validation, redirect URIs, secret handling and CORS. If we wrote our own fetcher for Client ID Metadata Documents, check that it refuses redirects (301, 302, 303, 307 and 308) but lets 304 Not Modified through, because Better Auth's CIMD plugin revalidates a cached document with If-None-Match, and add a test for each case. List anything to fix and fix it.
 ```
 
 **9. Optional: add single sign-on for a client company.** You'll need a test identity provider, such as a free Okta developer account or Microsoft Entra ID.
@@ -150,7 +152,7 @@ Read Better Auth's SSO plugin docs and the "sign in with your company (SSO)" sec
 ## Testing targets
 
 - claude.ai and Claude Desktop (primary)
-- ChatGPT (custom MCP server)
+- ChatGPT (custom MCP server), against the deployed server, and again more than five minutes after the first sign-in: ChatGPT's metadata document is cached for five minutes, so a fetcher that refuses `304` only breaks on the second fetch
 
 ## Submission checklist
 

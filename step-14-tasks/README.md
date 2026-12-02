@@ -4,7 +4,7 @@ Handle work that takes longer than a single request, such as reports, imports an
 
 > 🏬 **Stockroom's ask:** Stockroom wants its long jobs to appear as standard MCP tasks, so Claude can track progress and fetch the result without Stockroom's own status tools.
 
-> **Note:** Tasks (`io.modelcontextprotocol/tasks`) is a Beta extension on its way into the core spec. Anthropic announced on November 24, 2026 that Tasks is generally available in Claude and Claude Code for Pro, Max and Ultra plans, and still rolling out to Team and Enterprise. Check the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) for ChatGPT and other clients, and keep the step 13 tools as the fallback.
+> **Note:** Tasks (`io.modelcontextprotocol/tasks`) is a Beta extension on its way into the core spec. Anthropic announced on November 24, 2026 that Tasks is generally available in Claude and Claude Code for Pro, Max and Ultra plans, and still rolling out to Team and Enterprise. Check the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) for ChatGPT and other clients, and keep the step 13 tools as the fallback. A client only gets a task when it declares the extension on its request, so log what each client declares: in a learner's test in late November 2026, a claude.ai custom connector declared only `io.modelcontextprotocol/ui`, so no task was ever started from Claude. The MCP Inspector doesn't support Tasks either, so you may need a small script to see the task flow (instruction 6).
 
 ## Learn first
 
@@ -116,7 +116,7 @@ Add a TaskStatus widget that shows progress and then the finished report.
 **6. Test it.**
 
 ```text
-Add tests that a task ID from another company is refused and that cancelling a task terminates its Workflow run. Then deploy and give me a test plan for starting, watching, cancelling and retrieving a report in each client, using the MCP Inspector where a client doesn't support Tasks yet.
+Add tests that a task ID from another company is refused and that cancelling a task terminates its Workflow run. The MCP Inspector doesn't support Tasks, so also write a small test script with the official client package (@modelcontextprotocol/ext-tasks/client) that starts, watches, cancels and retrieves a report task against the deployed server. Then deploy, log the extensions each client declares on its calls, and give me a test plan for each client: the task flow where the client asks for a task, and the step 13 tools where it doesn't.
 ```
 
 ## Testing targets
@@ -136,7 +136,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Authority at run time: a test removes the user while the task waits in `input_required`, and the task is cancelled instead of continuing
 - [ ] It works in claude.ai or Claude Desktop. If Claude doesn't support this extension yet, the rest of the server still works there and your NOTES.md records the support status from the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix)
 - [ ] It works in ChatGPT (custom MCP server), with the same exception and NOTES.md entry if ChatGPT doesn't support this extension yet
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a report task running and finishing (or a note on client support if it isn't available yet) in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a report task running and finishing in **Claude** and **ChatGPT**, or, in a client that doesn't ask for tasks yet, the step 13 tools doing the job plus your test script's output, with a NOTES.md line on what your log showed the client declares
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-14-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

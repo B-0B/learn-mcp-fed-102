@@ -98,7 +98,7 @@ Update the tools and the monthly-sales-review skill so each example intent produ
 **5. Evaluate.**
 
 ```text
-Write an evaluation script of 20 realistic prompts with the expected tool and widget for each. Help me run them in Claude and ChatGPT and record the results.
+Write an evaluation script of 20 realistic prompts with the expected tool and widget for each. Help me run them in Claude and ChatGPT and record the results. For each new tool, add at least one live check with a plain question that names no tool (for example "How did we do last quarter?"), because a client that searches a connector's tools may never load a tool whose name and first words don't match what the user said, even when an eval that gives the model every tool passes.
 ```
 
 **6. Reflect and polish.**

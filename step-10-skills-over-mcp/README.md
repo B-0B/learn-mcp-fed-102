@@ -4,7 +4,7 @@ Ship *know-how* along with tools. Skills over MCP lets a server provide packaged
 
 > 🏬 **Stockroom's ask:** Every Stockroom customer sells a little differently. Stockroom wants one shared sales-review playbook for everyone, plus each customer's own targets, terms and sign-off rules, served only to that customer.
 
-> **Note:** Skills over MCP (`io.modelcontextprotocol/skills`) is a Beta extension. Anthropic announced public beta support in Claude and Claude Code on November 24, 2026: on by default for Pro, Max and Ultra plans, enabled by an admin on Team plans, with Enterprise to follow. ChatGPT has partial support. Check the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) for the latest status.
+> **Note:** Skills over MCP (`io.modelcontextprotocol/skills`) is a Beta extension. Anthropic announced public beta support in Claude and Claude Code on November 24, 2026. The [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) is maintained by the community and can lag or disagree with the vendors: in December 2026 it marked Claude on the web and Claude Code as supported, not Claude Desktop, and ChatGPT as partial, while OpenAI's own docs describe [skills packaged in a plugin](https://developers.openai.com/plugins/build/skills) rather than served by an MCP server. So read the vendors' pages too, and trust what your server sees: log the extensions each client declares on its requests and whether it ever calls `skills/list`.
 
 ## Learn first
 
