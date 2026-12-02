@@ -94,7 +94,7 @@ Each step's README opens with **🏬 Stockroom's ask**: what the client needs fr
 | Development | Claude in a Claude project (threads) in [the Claude app](https://claude.com/download), working on your local clone; the **Code** tab of Claude Desktop as a fallback |
 | Git and GitHub | GitHub Desktop: you review, commit and push, never Claude |
 | Hosting | Cloudflare (Workers) |
-| MCP server | Cloudflare's stateless [`createMcpHandler`](https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/) with MCP SDK v2 |
+| MCP server | Cloudflare's stateless [`createMcpHandler`](https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/) with MCP SDK v2 (`@modelcontextprotocol/server`, not the v1 `@modelcontextprotocol/sdk`) |
 | Auth | [Better Auth](https://better-auth.com/), with companies and roles through its [organization](https://better-auth.com/docs/plugins/organization) plugin and single sign-on (SSO) through its open-source [`@better-auth/sso`](https://better-auth.com/docs/plugins/sso) plugin |
 | Notes store (steps 2 to 4) | Cloudflare Workers KV |
 | Auth database | Cloudflare D1 |
@@ -134,7 +134,7 @@ Read **[The Agent Factory Stack](docs/agent-factory-stack.md)** for how an MCP a
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) 24 or later (an LTS release) and npm
+- [Node.js](https://nodejs.org/), the current Node 24 LTS (24.22.1 or later, which the MCP Inspector needs), and npm
 - [GitHub Desktop](https://desktop.github.com/download/), signed in to your GitHub account. You'll use it to clone, commit, tag and push, beside Claude Code (which may also run git itself, with your approval). Install [Git](https://git-scm.com/downloads) too, because Claude Code uses it.
 - [Claude Desktop](https://claude.com/download), signed in with a Pro plan or higher, which includes Claude Code and Claude projects. You'll work in a Claude project with your local folder added (see [How we work](#how-we-work-local-first-human-in-the-loop)).
 - A [Cloudflare](https://dash.cloudflare.com/sign-up) account
@@ -197,6 +197,8 @@ The bootcamp's prompts use Anthropic's MCP server development skills:
 - **`build-mcp-server`**: the starting point. It helps you choose a deployment model and design your tools.
 - **`build-mcp-app`**: adds interactive UI (forms, pickers, dashboards) that renders in the chat.
 - **`build-mcpb`**: packages a local MCP server as an installable bundle.
+
+Parts of these skills were written before the 2026-07-28 spec and MCP SDK v2, so some examples show the older SDK (`@modelcontextprotocol/sdk`), the deprecated `McpAgent` class, the `initialize` handshake or Sampling. **Where a skill and a step prompt disagree, follow the step.**
 
 They live in [`.claude/skills/`](.claude/skills/). In the **Code** tab of Claude Desktop they load automatically when you open the repo root. A thread in a Claude project doesn't load a repo's skills (book lesson [12.8](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/both-ai-vendors/#the-details-tool-by-tool)), so add them to your Claude account once.
 

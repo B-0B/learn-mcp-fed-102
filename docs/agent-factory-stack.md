@@ -89,14 +89,14 @@ Read **[TypeScript and Workers by Default](why-typescript-and-workers.md)** for 
 | --- | --- | --- |
 | Language | TypeScript (strict), type-checked with TypeScript 7 | All |
 | Compute and deploy | Cloudflare Workers, Wrangler | All |
-| MCP server | `createMcpHandler` (`agents/mcp/server`) with MCP SDK v2, Streamable HTTP at `/mcp` | All |
+| MCP server | `createMcpHandler` (`agents/mcp/server`) with MCP SDK v2 (`@modelcontextprotocol/server`), Streamable HTTP at `/mcp` | All |
 | Schemas and validation | Zod 4: one schema per tool input, output and structured result | 2 on |
 | Identity | Better Auth (MCP, organization and SSO plugins) with Cloudflare D1 | 4 on |
 | System of record | Neon Postgres, numbered SQL migrations | 5 on |
 | Database connectivity | Cloudflare Hyperdrive, forced row-level security | 6 on |
 | Search by meaning | pgvector on Neon, `bge-m3` embeddings on Workers AI | 8 on |
 | Interactive screens | MCP Apps widgets in React (`@modelcontextprotocol/ext-apps`) | 9 on |
-| Tests | Vitest in the Workers runtime, plus evals | 1, 17 on |
+| Tests | Vitest in the Workers runtime (`@cloudflare/vitest-plugin`), plus evals | 1, 17 on |
 | Payments | Stripe in test mode | 20 |
 
 ## Cloudflare services, one at a time

@@ -93,7 +93,7 @@ Read the project in step-02-tool-design/ and summarize how the tools are defined
 **3. Build the notes toolset.**
 
 ```text
-Replace the demo tools with a notes toolset: list_notes, get_note, create_note and delete_note. Store the notes in a Workers KV namespace bound as NOTES, not in the Worker's memory, and explain why memory would fail once the server is online. Give me the Wrangler command to create the namespace and add the binding to the wrangler config. Use precise input schemas (required fields, string limits, enums where it makes sense) and descriptions that tell the model when to use each tool.
+Replace the demo tools with a notes toolset: list_notes, get_note, create_note and delete_note. Store the notes in a Workers KV namespace bound as NOTES, not in the Worker's memory, and explain why memory would fail once the server is online. Give me the Wrangler command to create the namespace and add the binding to the wrangler config. Use precise input schemas (required fields, string limits, enums where it makes sense), each wrapped in z.object(...) because SDK v2 deprecates bare shapes, and descriptions that tell the model when to use each tool.
 ```
 
 **4. Add structured output and annotations.**
